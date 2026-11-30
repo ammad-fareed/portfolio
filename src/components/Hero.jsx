@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowDownRight } from "lucide-react";
-import ScrollButton from "./ScrollButton";
 import BookingLink from "./BookingLink";
+import IntroVideo from "./IntroVideo";
 
 function Hero() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -46,7 +45,8 @@ function Hero() {
             <span className="eyebrow-line" /> SOFTWARE DEVELOPMENT
           </p>
           <h1>
-            Ammad Fareed <span className="hero-divider">|</span>{" "}
+            Ammad Fareed
+            <br />
             <em>Software Developer</em>
           </h1>
           <p className="hero-lead">
@@ -59,12 +59,7 @@ function Hero() {
           </p>
           <div className="hero-actions">
             <BookingLink />
-            <ScrollButton
-              className="button button-outline"
-              targetId="portfolio"
-            >
-              View My Work <ArrowDownRight size={18} aria-hidden="true" />
-            </ScrollButton>
+            <IntroVideo />
           </div>
         </div>
         {/*

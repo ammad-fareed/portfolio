@@ -8,10 +8,10 @@ export default function BookingLink() {
       href={site.bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Book a Meeting (opens Calendly in a new tab)"
+      aria-label="Schedule a call (opens Calendly in a new tab)"
     >
       <CalendarDays size={18} aria-hidden="true" />
-      Book a Meeting
+      Schedule a Call
       <ArrowUpRight size={17} aria-hidden="true" />
     </a>
   );

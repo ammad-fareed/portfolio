@@ -1,7 +1,7 @@
 export const navigation = [
   ["Home", "home"],
   ["Services", "services"],
-  ["Portfolio", "portfolio"],
+  ["Projects", "portfolio"],
   ["About", "about"],
   ["Contact", "contact"],
 ];
