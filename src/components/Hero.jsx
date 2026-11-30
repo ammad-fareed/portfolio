@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import BookingLink from "./BookingLink";
 import IntroVideo from "./IntroVideo";
 
 function Hero() {
+  const [isMuted, setIsMuted] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -27,7 +29,7 @@ function Hero() {
         <video
           className="hero-background-video"
           autoPlay
-          muted
+          muted={isMuted}
           loop
           playsInline
           preload="metadata"
@@ -41,9 +43,6 @@ function Hero() {
       )}
       <div className="container hero-grid">
         <div className="hero-content">
-          <p className="eyebrow">
-            <span className="eyebrow-line" /> SOFTWARE DEVELOPMENT
-          </p>
           <h1>
             Ammad Fareed
             <br />
@@ -80,6 +79,22 @@ function Hero() {
           </figure>
         */}
       </div>
+      {!prefersReducedMotion && (
+        <button
+          className="hero-video-toggle"
+          type="button"
+          aria-label={isMuted ? "Unmute banner video" : "Mute banner video"}
+          aria-pressed={!isMuted}
+          onClick={() => setIsMuted((muted) => !muted)}
+        >
+          {isMuted ? (
+            <VolumeX size={18} aria-hidden="true" />
+          ) : (
+            <Volume2 size={18} aria-hidden="true" />
+          )}
+          <span>{isMuted ? "Enable sound" : "Mute sound"}</span>
+        </button>
+      )}
     </section>
   );
 }

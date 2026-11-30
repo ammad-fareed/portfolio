@@ -1,5 +1,6 @@
 import {
   Bot,
+  Cloud,
   Code2,
   DatabaseZap,
   PanelsTopLeft,
@@ -14,10 +15,10 @@ export const services = [
     icon: Code2,
   },
   {
-    title: "Mobile App Development",
+    title: "Backend and Integrations",
     description:
-      "Cross-platform iOS and Android applications using React Native and Expo.",
-    icon: Smartphone,
+      "API development, payment integrations, webhooks, background jobs, and third-party services.",
+    icon: DatabaseZap,
   },
   {
     title: "SaaS and Custom Software",
@@ -32,9 +33,15 @@ export const services = [
     icon: Bot,
   },
   {
-    title: "Backend and Integrations",
+    title: "Mobile App Development",
     description:
-      "API development, payment integrations, webhooks, background jobs, and third-party services.",
-    icon: DatabaseZap,
+      "Cross-platform iOS and Android applications using React Native and Expo.",
+    icon: Smartphone,
+  },
+  {
+    title: "Cloud and Infrastructure",
+    description:
+      "Deploy and run reliable production applications with Docker and AWS.",
+    icon: Cloud,
   },
 ];

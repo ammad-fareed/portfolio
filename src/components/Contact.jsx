@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { site } from "../config/site";
 import ContactForm from "./ContactForm";
@@ -5,8 +6,27 @@ import SocialLinks from "./SocialLinks";
 import BookingLink from "./BookingLink";
 
 function Contact() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.15 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="section contact-section" id="contact">
+    <section
+      className={`section contact-section${isVisible ? " is-visible" : ""}`}
+      id="contact"
+      ref={sectionRef}
+    >
       <div className="container contact-grid">
         <div className="contact-copy">
           <p className="eyebrow">

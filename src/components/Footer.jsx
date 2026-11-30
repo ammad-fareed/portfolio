@@ -17,7 +17,13 @@ function Footer() {
               targetId="home"
               aria-label="Ammad Fareed, back to home"
             >
-              <img src="/favicon.svg" alt="" width="36" height="36" />
+              <img
+                className="brand-mark"
+                src="/images/ammad-fareed-portrait.webp"
+                alt=""
+                width="42"
+                height="42"
+              />
               <span>Ammad Fareed</span>
             </ScrollButton>
             <p>Software Developer</p>

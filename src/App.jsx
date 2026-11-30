@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import Header from "./components/Header";
-import WelcomeModal from "./components/WelcomeModal";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
 import Services from "./components/Services";
@@ -29,7 +28,6 @@ export default function App() {
         Skip to content
       </ScrollButton>
       <Header />
-      <WelcomeModal />
       <main id="main" tabIndex={-1}>
         <Hero />
         <Stats />

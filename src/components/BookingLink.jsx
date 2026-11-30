@@ -4,7 +4,7 @@ import { site } from "../config/site";
 export default function BookingLink() {
   return (
     <a
-      className="button button-primary"
+      className="button button-primary booking-link"
       href={site.bookingUrl}
       target="_blank"
       rel="noopener noreferrer"

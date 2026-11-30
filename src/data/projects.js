@@ -1,18 +1,5 @@
 export const projects = [
   {
-    name: "JK Financial",
-    category: "FINANCIAL TECHNOLOGY",
-    color: "green",
-    url: "https://app.jk.financial/",
-    description:
-      "A commercial solar finance workspace with cash-flow and savings analysis, project status tracking, document management, digital signatures, and team workflows.",
-    technologies: ["Ruby on Rails", "PostgreSQL", "SignNow API"],
-    image: "/images/projects/jk-financial/jk1.webp",
-    imageAlt: "JK Financial dashboard with project filters and overview cards",
-    imageWidth: 1440,
-    imageHeight: 679,
-  },
-  {
     name: "TheCarBlock",
     category: "AUTOMOTIVE MARKETPLACE",
     color: "amber",
@@ -53,19 +40,6 @@ export const projects = [
     imageHeight: 591,
   },
   {
-    name: "Brainio",
-    category: "PRODUCTIVITY SOFTWARE",
-    color: "sand",
-    url: "https://brainio.com/",
-    description:
-      "A Markdown-powered notepad that turns notes into visual mind maps and helps connect ideas.",
-    technologies: [],
-    image: "/images/projects/brainio/brainio.webp",
-    imageAlt: "Brainio homepage introducing its visual notepad",
-    imageWidth: 1440,
-    imageHeight: 630,
-  },
-  {
     name: "TrueClaim.ai",
     category: "AI / SAAS",
     color: "blue",
@@ -91,5 +65,31 @@ export const projects = [
       "Muawza homepage for service providers featuring a professional with a tool belt",
     imageWidth: 1440,
     imageHeight: 638,
+  },
+  {
+    name: "JK Financial",
+    category: "FINANCIAL TECHNOLOGY",
+    color: "green",
+    url: "https://app.jk.financial/",
+    description:
+      "A commercial solar finance workspace with cash-flow and savings analysis, project status tracking, document management, digital signatures, and team workflows.",
+    technologies: ["Ruby on Rails", "PostgreSQL", "SignNow API"],
+    image: "/images/projects/jk-financial/jk1.webp",
+    imageAlt: "JK Financial dashboard with project filters and overview cards",
+    imageWidth: 1440,
+    imageHeight: 679,
+  },
+  {
+    name: "Brainio",
+    category: "PRODUCTIVITY SOFTWARE",
+    color: "sand",
+    url: "https://brainio.com/",
+    description:
+      "A Markdown-powered notepad that turns notes into visual mind maps and helps connect ideas.",
+    technologies: ["Node.js", "JavaScript", "Markdown", "Mind Mapping"],
+    image: "/images/projects/brainio/brainio.webp",
+    imageAlt: "Brainio homepage introducing its visual notepad",
+    imageWidth: 1440,
+    imageHeight: 630,
   },
 ];
