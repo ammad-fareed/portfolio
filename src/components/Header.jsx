@@ -40,7 +40,7 @@ function Header() {
         >
           <img
             className="brand-mark"
-            src="/favicon.svg"
+            src="/images/ammad-fareed-portrait.webp"
             alt=""
             width="42"
             height="42"

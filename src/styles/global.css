@@ -175,6 +175,8 @@ svg {
   width: 42px;
   height: 42px;
   flex: none;
+  object-fit: cover;
+  border-radius: 9px;
 }
 .desktop-nav {
   display: flex;
@@ -218,10 +220,31 @@ svg {
     ),
     var(--bg);
 }
+.hero-background-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.hero--video:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(7, 16, 20, 0.68),
+    rgba(7, 16, 20, 0.78)
+  );
+}
 .hero:before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   opacity: 0.07;
   pointer-events: none;
   background-image: linear-gradient(to right, #fff 1px, transparent 1px),
@@ -231,12 +254,16 @@ svg {
 }
 .hero-grid {
   position: relative;
+  z-index: 3;
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1.13fr) minmax(0, 0.87fr);
   align-items: center;
   gap: 70px;
   min-height: 520px;
+}
+.hero-grid > .hero-content:only-child {
+  grid-column: 1 / -1;
 }
 .hero-content {
   padding: 10px 0 26px;
