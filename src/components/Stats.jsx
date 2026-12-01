@@ -3,24 +3,24 @@ import { BadgeCheck, Clock3, FolderKanban } from "lucide-react";
 
 const stats = [
   {
-    value: 50,
+    value: 100,
     suffix: "+",
     label: "Projects Delivered",
     detail: "Across web, mobile, SaaS, and AI",
     Icon: FolderKanban,
   },
   {
-    value: 5000,
+    value: 15000,
     suffix: "+",
-    label: "Upwork Hours",
+    label: "Development Hours",
     detail: "Hours completed on Upwork",
     Icon: Clock3,
   },
   {
-    value: 1000,
+    value: 8,
     suffix: "+",
-    label: "Fiverr Hours",
-    detail: "Hours completed on Fiverr",
+    label: "Years of Experience",
+    detail: "Delivering innovative digital solutions",
     Icon: BadgeCheck,
   },
 ];
