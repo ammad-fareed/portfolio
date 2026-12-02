@@ -73,8 +73,8 @@
    *
    * --vid-scale is the optional zoom (spec caps it at 1.15); 1 means off.
    */
-  --vid-pos-x: 60%;
-  --vid-scale: 1;
+  --vid-pos-x: 80%;
+  --vid-scale: 1.1;
 
   /* Hero scrim: light enough to see the footage, dark enough to read on. */
   --scrim-left: rgba(8, 11, 20, 0.74);
@@ -424,8 +424,7 @@ svg {
 }
 /*
  * Readability scrim. Deliberately light: the footage stays visible, while the
- * copy column keeps roughly a 4.5:1 contrast floor against it. Text also
- * carries its own shadow below, so the scrim never has to do all the work.
+ * copy column keeps roughly a 4.5:1 contrast floor against it.
  */
 .hero--video::after,
 .hero--poster::after {
@@ -434,15 +433,14 @@ svg {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      var(--scrim-left),
-      var(--scrim-mid) 46%,
-      var(--scrim-right) 74%,
-      rgba(8, 11, 20, 0)
-    ),
-    linear-gradient(0deg, var(--scrim-bottom), transparent 68%);
+  /* Shadow confined to the left ~50% of the width; the rest of the hero shows
+     the video in its original colour with no gradient over it. */
+  background: linear-gradient(
+    90deg,
+    var(--scrim-left) 0%,
+    var(--scrim-mid) 28%,
+    rgba(8, 11, 20, 0) 50%
+  );
 }
 .hero::before {
   content: "";
@@ -517,13 +515,6 @@ svg {
   color: var(--secondary);
   font-size: clamp(15px, 1.25vw, 17px);
   line-height: 1.7;
-}
-.hero--poster .hero-content .eyebrow,
-.hero--poster .hero-content .hero-h1,
-.hero--poster .hero-content .hero-tagline,
-.hero--poster .hero-content .hero-subhead,
-.hero--poster .hero-content .hero-trust {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
 }
 /* Trust line: visible above the fold on phones too. */
 .hero-trust {
@@ -2239,12 +2230,10 @@ svg {
   }
   /*
    * Portrait viewports crop the 16:9 footage hard from the sides, so the
-   * horizontal anchor is what keeps the subject in frame; nudged slightly
-   * above centre so the face sits above the headline rather than behind it.
+   * horizontal anchor is what keeps the subject in frame. The hero stacks to a
+   * single column here, so the copy sits over the video and needs a vertical
+   * scrim for readability.
    */
-
-  /* Portrait screens crop the 16:9 frame hard from the sides, so the
-   * horizontal anchor is what keeps the subject centred. */
   .hero--video::after,
   .hero--poster::after {
     background: linear-gradient(
@@ -2294,6 +2283,9 @@ svg {
    */
   :root {
     --vid-pos-x: 54%;
+    /* No zoom on phones: the portrait crop already fills the frame, so the
+       desktop pan-headroom scale would only enlarge the face further. */
+    --vid-scale: 1;
   }
 }
 @media (max-width: 600px) {

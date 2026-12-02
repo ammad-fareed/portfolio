@@ -42,7 +42,7 @@ function Header() {
       rel="noopener noreferrer"
       onClick={() => track(events.resume, { location: "header" })}
     >
-      Resume
+      Resume (PDF)
       <span className="visually-hidden"> (PDF, opens in a new tab)</span>
     </a>
   ) : null;
