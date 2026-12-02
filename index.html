@@ -4,44 +4,78 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080B14" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://ammadfareed.com/" />
-    <link rel="icon" type="image/webp" href="/images/ammad-fareed-portrait.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Ammad Fareed" />
+    <link rel="canonical" href="https://ammadfareed.com" />
+    <link rel="icon" type="image/webp" href="/images/brand-mark.webp" />
+
+    <!-- The hero poster is the LCP element, so it is fetched with the document. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="/images/hero-poster.webp"
+      imagesrcset="/images/hero-poster-768.webp 768w, /images/hero-poster.webp 1280w"
+      imagesizes="100vw"
+      fetchpriority="high"
     />
-    <title>Ammad Fareed | Web, Mobile and AI Software Developer.</title>
+
+    <!-- Self-hosted variable font: no third-party request before first paint. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/manrope-latin.woff2"
+      crossorigin
+    />
+
+    <!--
+      Title, description and JSON-LD are written at build time from
+      src/lib/schema.js by scripts/prerender.mjs, so they always match the
+      rendered copy.
+    -->
+    <title>Ammad Fareed | Full-Stack Developer for Web, Mobile & AI</title>
     <meta
       name="description"
-      content="Ammad Fareed builds web, mobile, SaaS, and AI software for startups and growing businesses."
+      content="Top Rated Plus full-stack developer with 8+ years building SaaS, web, mobile and AI products. Rails, Next.js, React Native, Python. Book a free call."
     />
+
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ammadfareed.com/" />
+    <meta property="og:site_name" content="Ammad Fareed" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://ammadfareed.com" />
     <meta
       property="og:title"
-      content="Ammad Fareed | Web, Mobile and AI Software Developer."
+      content="Ammad Fareed | Full-Stack Developer for Web, Mobile & AI"
     />
     <meta
       property="og:description"
-      content="Ammad Fareed builds web, mobile, SaaS, and AI software for startups and growing businesses."
+      content="Top Rated Plus full-stack developer with 8+ years building SaaS, web, mobile and AI products. Rails, Next.js, React Native, Python. Book a free call."
     />
+    <!-- Placeholder artwork until the 1200x630 share image arrives. -->
     <meta property="og:image" content="https://ammadfareed.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ammad Fareed — Software Developer" />
+    <meta
+      property="og:image:alt"
+      content="Ammad Fareed — Full-Stack Developer"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Ammad Fareed | Web, Mobile and AI Software Developer."
+      content="Ammad Fareed | Full-Stack Developer for Web, Mobile & AI"
     />
     <meta
       name="twitter:description"
-      content="Ammad Fareed builds web, mobile, SaaS, and AI software for startups and growing businesses."
+      content="Top Rated Plus full-stack developer with 8+ years building SaaS, web, mobile and AI products. Rails, Next.js, React Native, Python. Book a free call."
     />
     <meta name="twitter:image" content="https://ammadfareed.com/og-image.png" />
+
+    <!--
+      Privacy-friendly analytics, deferred so it never blocks rendering. It is
+      injected only when VITE_PLAUSIBLE_DOMAIN is set (see vite.config.js), so
+      the default build ships no tracking at all.
+    -->
+    %ANALYTICS%
   </head>
   <body>
     <div id="root"></div>

@@ -1,8 +1,10 @@
 import { Mail } from "lucide-react";
 import { navigation } from "../data/navigation";
 import { site } from "../config/site";
+import { footer, cta } from "../data/copy";
+import { track, events } from "../lib/analytics";
 import SocialLinks from "./SocialLinks";
-import ScrollButton from "./ScrollButton";
+import SectionLink from "./SectionLink";
 
 const copyrightYear = new Date().getFullYear();
 
@@ -12,28 +14,27 @@ function Footer() {
       <div className="container">
         <div className="footer-top">
           <div>
-            <ScrollButton
+            <SectionLink
               className="footer-brand"
               targetId="home"
               aria-label="Ammad Fareed, back to home"
             >
               <img
                 className="brand-mark"
-                src="/images/ammad-fareed-portrait.webp"
+                src="/images/brand-mark.webp"
                 alt=""
                 width="42"
                 height="42"
               />
               <span>Ammad Fareed</span>
-            </ScrollButton>
-            <p>Software Developer</p>
-            <p>Building reliable web, mobile, SaaS, and AI-powered software.</p>
+            </SectionLink>
+            <p>{footer.tagline}</p>
           </div>
           <nav aria-label="Footer navigation">
             {navigation.map(([label, id]) => (
-              <ScrollButton targetId={id} key={id}>
+              <SectionLink targetId={id} key={id}>
                 {label}
-              </ScrollButton>
+              </SectionLink>
             ))}
           </nav>
           <div className="footer-contact">
@@ -44,9 +45,21 @@ function Footer() {
             <SocialLinks iconSize={15} />
           </div>
         </div>
+        <div className="footer-cta">
+          <p>Still thinking it over?</p>
+          <a
+            className="button button-primary"
+            href={site.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track(events.bookCall, { location: "footer" })}
+          >
+            {cta.booking}
+          </a>
+        </div>
         <div className="footer-bottom">
           <span>© {copyrightYear} Ammad Fareed. All rights reserved.</span>
-          <ScrollButton targetId="home">Back to top ↑</ScrollButton>
+          <SectionLink targetId="home">Back to top ↑</SectionLink>
         </div>
       </div>
     </footer>

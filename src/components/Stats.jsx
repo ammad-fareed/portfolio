@@ -1,62 +1,39 @@
 import { useEffect, useRef, useState } from "react";
-import { BadgeCheck, Clock3, FolderKanban } from "lucide-react";
+import { Award, BadgeCheck, Clock3, FolderKanban } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { stats as statsCopy } from "../data/copy";
+import {
+  usePrefersReducedMotion,
+  useIsomorphicLayoutEffect,
+} from "../hooks/useMediaQuery";
 
-const stats = [
-  {
-    value: 100,
-    suffix: "+",
-    label: "Projects Delivered",
-    detail: "Across web, mobile, SaaS, and AI",
-    Icon: FolderKanban,
-  },
-  {
-    value: 15000,
-    suffix: "+",
-    label: "Development Hours",
-    detail: "Hours completed on Upwork",
-    Icon: Clock3,
-  },
-  {
-    value: 8,
-    suffix: "+",
-    label: "Years of Experience",
-    detail: "Delivering innovative digital solutions",
-    Icon: BadgeCheck,
-  },
-];
+const icons = {
+  projects: FolderKanban,
+  hours: Clock3,
+  years: BadgeCheck,
+};
 
-const finalCounts = stats.map(({ value }) => value);
-const zeroCounts = stats.map(() => 0);
+const items = statsCopy.items.map((item) => ({
+  ...item,
+  Icon: icons[item.key] ?? BadgeCheck,
+}));
+const finalCounts = items.map(({ value }) => value);
+const zeroCounts = items.map(() => 0);
 
 export default function Stats() {
   const sectionRef = useRef(null);
-  const isVisibleRef = useRef(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  const [counts, setCounts] = useState(() =>
-    prefersReducedMotion ? finalCounts : zeroCounts,
-  );
+  const prefersReducedMotion = usePrefersReducedMotion();
+  // Rendered (and prerendered) with the final numbers so crawlers and
+  // no-JavaScript visitors read real figures; the count-up resets to zero in a
+  // layout effect, before the browser paints, so nothing flickers.
+  const [counts, setCounts] = useState(finalCounts);
   const [isVisible, setIsVisible] = useState(false);
+  const hasAnimatedRef = useRef(false);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = (event) => {
-      setPrefersReducedMotion(event.matches);
-      if (event.matches) {
-        isVisibleRef.current = false;
-        setIsVisible(false);
-        setCounts(finalCounts);
-      } else {
-        setCounts(zeroCounts);
-      }
-    };
-
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
+  useIsomorphicLayoutEffect(() => {
+    if (prefersReducedMotion || hasAnimatedRef.current) return;
+    setCounts(zeroCounts);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -65,22 +42,15 @@ export default function Stats() {
     if (!section) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting === isVisibleRef.current) return;
-
-        isVisibleRef.current = entry.isIntersecting;
-        setIsVisible(entry.isIntersecting);
-        setCounts(zeroCounts);
-      },
+      ([entry]) => setIsVisible(entry.isIntersecting),
       { threshold: 0.25 },
     );
-
     observer.observe(section);
     return () => observer.disconnect();
   }, [prefersReducedMotion]);
 
   useEffect(() => {
-    if (!isVisible || prefersReducedMotion) return;
+    if (!isVisible || prefersReducedMotion || hasAnimatedRef.current) return;
 
     const duration = 1500;
     let startTime;
@@ -94,39 +64,59 @@ export default function Stats() {
       setCounts(finalCounts.map((value) => Math.round(value * easedProgress)));
 
       if (progress < 1) frameId = requestAnimationFrame(animate);
+      else hasAnimatedRef.current = true;
     };
 
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
   }, [isVisible, prefersReducedMotion]);
 
+  // With reduced motion the final figures are shown outright, never counted up.
+  const shownCounts = prefersReducedMotion ? finalCounts : counts;
+
   return (
     <section
-      className={`stats-section${isVisible ? " is-visible" : ""}`}
+      className={`stats-section${isVisible || prefersReducedMotion ? " is-visible" : ""}`}
       aria-labelledby="stats-heading"
       ref={sectionRef}
     >
       <div className="container">
         <div className="stats-intro">
           <p className="eyebrow">
-            <span className="eyebrow-line" /> TRACK RECORD
+            <span className="eyebrow-line" /> {statsCopy.eyebrow}
           </p>
-          <h2 id="stats-heading">Experience, measured.</h2>
+          <h2 id="stats-heading">{statsCopy.title}</h2>
         </div>
         <div className="stats-grid">
-          {stats.map(({ suffix, label, detail, Icon }, index) => (
+          {items.map(({ suffix, label, detail, Icon }, index) => (
             <article className="stats-card" key={label}>
               <span className="stats-icon" aria-hidden="true">
                 <Icon size={20} strokeWidth={1.8} />
               </span>
               <p className="stats-value">
-                {counts[index].toLocaleString("en-US")}
+                {shownCounts[index].toLocaleString("en-US")}
                 {suffix}
               </p>
               <h3>{label}</h3>
               <p className="stats-detail">{detail}</p>
             </article>
           ))}
+          <a
+            className="stats-card stats-badge"
+            href={statsCopy.badge.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="stats-icon" aria-hidden="true">
+              <Award size={20} strokeWidth={1.8} />
+            </span>
+            <p className="stats-badge-title">{statsCopy.badge.title}</p>
+            <p className="stats-detail">{statsCopy.badge.detail}</p>
+            <span className="stats-badge-link">
+              {statsCopy.badge.linkLabel}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </span>
+          </a>
         </div>
       </div>
     </section>

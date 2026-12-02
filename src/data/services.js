@@ -7,41 +7,48 @@ import {
   Smartphone,
 } from "lucide-react";
 
+/** H3 keyword name, the playful line under it, then the blurb. */
 export const services = [
   {
     title: "Web Development",
+    hook: "Websites that sell",
     description:
-      "Business websites, web applications, landing pages, and API integrations.",
+      "Fast, sharp sites and web apps that turn visitors into customers.",
     icon: Code2,
   },
   {
-    title: "Backend and Integrations",
+    title: "Backend & API Integrations",
+    hook: "The invisible stuff",
     description:
-      "API development, payment integrations, webhooks, background jobs, and third-party services.",
+      "Payments, webhooks, and APIs that quietly do their job so you never think about them.",
     icon: DatabaseZap,
   },
   {
-    title: "SaaS and Custom Software",
+    title: "SaaS & Custom Software",
+    hook: "Your product, built right",
     description:
-      "SaaS platforms, dashboards, admin panels, and internal business tools.",
+      "Platforms, dashboards, and internal tools your team will actually enjoy using.",
     icon: PanelsTopLeft,
   },
   {
     title: "AI Integration",
+    hook: "AI that earns its keep",
     description:
-      "AI-powered applications, LLM workflows, chatbots, and business process automation.",
+      "Chatbots, LLM workflows, and automations that kill busywork, not add to it.",
     icon: Bot,
   },
   {
-    title: "Mobile App Development",
+    title: "Mobile App Development (React Native)",
+    hook: "An app in every pocket",
     description:
-      "Cross-platform iOS and Android applications using React Native and Expo.",
+      "One codebase, iOS and Android, built with React Native and Expo.",
     icon: Smartphone,
   },
   {
-    title: "Cloud and Infrastructure",
+    title: "Cloud & DevOps (AWS, Docker)",
+    hook: "Infrastructure that sleeps well",
     description:
-      "Deploy and run reliable production applications with Docker and AWS.",
+      "Reliable production setups on AWS and Docker, so launch day isn't a nail-biter.",
     icon: Cloud,
   },
 ];

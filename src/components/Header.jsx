@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react";
-import { ChevronRight, Menu, X } from "lucide-react";
-import { navigation } from "../data/navigation";
-import ScrollButton from "./ScrollButton";
+import { ChevronRight, FileText, Menu, X } from "lucide-react";
+import { navigation, resumeUrl, resumeAvailable } from "../data/navigation";
+import { cta } from "../data/copy";
+import { site } from "../config/site";
+import { track, events } from "../lib/analytics";
+import SectionLink from "./SectionLink";
 
 function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -21,6 +25,7 @@ function Header() {
       .forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event) => {
@@ -29,10 +34,23 @@ function Header() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  const resumeLink = resumeAvailable ? (
+    <a
+      href={resumeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => track(events.resume, { location: "header" })}
+    >
+      Resume
+      <span className="visually-hidden"> (PDF, opens in a new tab)</span>
+    </a>
+  ) : null;
+
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <ScrollButton
+        <SectionLink
           className="brand"
           targetId="home"
           onClick={() => setOpen(false)}
@@ -40,24 +58,34 @@ function Header() {
         >
           <img
             className="brand-mark"
-            src="/images/ammad-fareed-portrait.webp"
+            src="/images/brand-mark.webp"
             alt=""
             width="42"
             height="42"
           />
           <span className="brand-name">Ammad Fareed</span>
-        </ScrollButton>
+        </SectionLink>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map(([label, id]) => (
-            <ScrollButton
+            <SectionLink
               className={active === id ? "is-active" : ""}
               targetId={id}
               aria-current={active === id ? "location" : undefined}
               key={id}
             >
               {label}
-            </ScrollButton>
+            </SectionLink>
           ))}
+          {resumeLink}
+          <a
+            className="button button-primary header-cta"
+            href={site.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track(events.bookCall, { location: "header" })}
+          >
+            {cta.talk}
+          </a>
         </nav>
         <button
           className="menu-toggle"
@@ -77,15 +105,37 @@ function Header() {
         inert={!open}
       >
         {navigation.map(([label, id]) => (
-          <ScrollButton
-            targetId={id}
-            onClick={() => setOpen(false)}
-            key={id}
-          >
+          <SectionLink targetId={id} onClick={() => setOpen(false)} key={id}>
             {label}
             <ChevronRight size={17} aria-hidden="true" />
-          </ScrollButton>
+          </SectionLink>
         ))}
+        {resumeAvailable && (
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              setOpen(false);
+              track(events.resume, { location: "mobile-nav" });
+            }}
+          >
+            Resume (PDF)
+            <FileText size={16} aria-hidden="true" />
+          </a>
+        )}
+        <a
+          className="button button-primary mobile-nav-cta"
+          href={site.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            setOpen(false);
+            track(events.bookCall, { location: "mobile-nav" });
+          }}
+        >
+          {cta.talk}
+        </a>
       </nav>
     </header>
   );

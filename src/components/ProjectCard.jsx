@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
+import { cta } from "../data/copy";
 
-function ProjectCard({ project, index, total }) {
+function ProjectCard({ project, index, total, onOpenCaseStudy }) {
   return (
     <article className="project-card">
       {project.image ? (
@@ -31,9 +32,7 @@ function ProjectCard({ project, index, total }) {
           <span className="visual-name">
             {project.visualName || project.name}
           </span>
-          <span className="visual-bottom">
-            {project.category}
-          </span>
+          <span className="visual-bottom">{project.category}</span>
         </div>
       )}
       <div className="project-content">
@@ -42,13 +41,13 @@ function ProjectCard({ project, index, total }) {
             <span className="project-category">{project.category}</span>
             <h3>{project.name}</h3>
           </div>
-          {project.url ? (
+          {project.ctaLink ? (
             <a
               className="project-link"
-              href={project.url}
+              href={project.ctaLink}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit ${project.name} website`}
+              aria-label={`Visit the ${project.name} website (opens in a new tab)`}
             >
               <ArrowUpRight size={22} aria-hidden="true" />
             </a>
@@ -61,6 +60,23 @@ function ProjectCard({ project, index, total }) {
               <span key={technology}>{technology}</span>
             ))}
           </div>
+        )}
+        {/*
+          The link appears only once the case study has been approved, so a
+          card never opens a half-written modal (spec item 12).
+        */}
+        {project.approved && (
+          <button
+            className="project-case-study"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls={`case-${project.slug}`}
+            onClick={() => onOpenCaseStudy?.(project.slug)}
+          >
+            {cta.caseStudy}
+            <span className="visually-hidden"> for {project.name}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
         )}
       </div>
     </article>

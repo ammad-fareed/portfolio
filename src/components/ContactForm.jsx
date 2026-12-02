@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Send, X } from "lucide-react";
 import { site } from "../config/site";
+import { contact } from "../data/copy";
+import { track, events } from "../lib/analytics";
 
 const initialValues = { name: "", email: "", details: "", botcheck: "" };
 
@@ -52,8 +54,7 @@ export default function ContactForm() {
     if (!site.web3formsAccessKey) {
       setStatus({
         type: "error",
-        message:
-          "The contact form is not configured. Please email me directly instead.",
+        message: contact.unconfigured,
       });
       return;
     }
@@ -80,16 +81,11 @@ export default function ContactForm() {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error("Submission failed");
       setValues(initialValues);
-      setStatus({
-        type: "success",
-        message: "Your message was sent. Thank you for reaching out.",
-      });
+      setStatus({ type: "success", message: contact.success });
+      track(events.contactSubmit, { outcome: "success" });
     } catch {
-      setStatus({
-        type: "error",
-        message:
-          "Your message could not be sent. Please email me directly instead.",
-      });
+      setStatus({ type: "error", message: contact.error });
+      track(events.contactSubmit, { outcome: "error" });
     } finally {
       setSubmitting(false);
     }
@@ -98,13 +94,13 @@ export default function ContactForm() {
   return (
     <form className="contact-form" ref={formRef} onSubmit={submit} noValidate>
       <div className="form-heading">
-        <span>PROJECT INQUIRY</span>
+        <span>{contact.formHeading}</span>
         <Send size={18} aria-hidden="true" />
       </div>
       <div className="form-fields">
         <div className="form-field">
           <label htmlFor="contact-name">
-            Your name <span>*</span>
+            {contact.labels.name} <span>*</span>
           </label>
           <input
             id="contact-name"
@@ -116,7 +112,7 @@ export default function ContactForm() {
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "name-error" : undefined}
             required
-            placeholder="How should I address you?"
+            placeholder="Your name"
           />
           {errors.name && (
             <p className="field-error" id="name-error">
@@ -126,7 +122,7 @@ export default function ContactForm() {
         </div>
         <div className="form-field">
           <label htmlFor="contact-email">
-            Email address <span>*</span>
+            {contact.labels.email} <span>*</span>
           </label>
           <input
             id="contact-email"
@@ -148,7 +144,7 @@ export default function ContactForm() {
         </div>
         <div className="form-field">
           <label htmlFor="contact-details">
-            Project details <span>*</span>
+            {contact.labels.details} <span>*</span>
           </label>
           <textarea
             id="contact-details"
@@ -159,7 +155,7 @@ export default function ContactForm() {
             aria-invalid={!!errors.details}
             aria-describedby={errors.details ? "details-error" : undefined}
             required
-            placeholder="What are you looking to build?"
+            placeholder={contact.placeholder}
           />
           {errors.details && (
             <p className="field-error" id="details-error">
@@ -185,7 +181,7 @@ export default function ContactForm() {
         type="submit"
         disabled={submitting}
       >
-        {submitting ? "Sending…" : "Send Message"}{" "}
+        {submitting ? contact.formCtaBusy : contact.formCta}{" "}
         <ArrowUpRight size={17} aria-hidden="true" />
       </button>
       {status.message && (

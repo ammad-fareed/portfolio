@@ -1,21 +1,33 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { projects } from "../data/projects";
+import { portfolio } from "../data/copy";
+import { track, events } from "../lib/analytics";
 import SectionHeader from "./SectionHeader";
 import ProjectCard from "./ProjectCard";
+import CaseStudyModal from "./CaseStudyModal";
+import {
+  usePrefersReducedMotion,
+  useIsomorphicLayoutEffect,
+} from "../hooks/useMediaQuery";
 
 const carouselSpeed = 42;
-const carouselProjects = [...projects, ...projects, ...projects].map((project, index) => ({
-  key: `copy-${Math.floor(index / projects.length)}-${project.name}`,
-  project,
-  projectIndex: index % projects.length,
-}));
+const caseHash = (slug) => `case-${slug}`;
+
+/**
+ * The looping carousel needs three copies of the list, but only the first is
+ * rendered on the server: the prerendered HTML then carries each project once
+ * (no triplicated text for crawlers to wade through) and hydration has a third
+ * of the nodes to adopt. The clones are added in an effect, after mount.
+ */
+const buildSlides = (copies) =>
+  Array.from({ length: copies }, (_, copy) =>
+    projects.map((project, index) => ({
+      key: `copy-${copy}-${project.slug}`,
+      project,
+      projectIndex: index,
+    })),
+  ).flat();
 
 function Portfolio() {
   const viewportRef = useRef(null);
@@ -31,19 +43,20 @@ function Portfolio() {
   const [activeStart, setActiveStart] = useState(0);
   const [hasPartialSlide, setHasPartialSlide] = useState(false);
   const [isManualMoving, setIsManualMoving] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(() =>
-    typeof window !== "undefined" &&
-    window.matchMedia("(max-width: 600px)").matches
-      ? 1
-      : 2,
-  );
+  const [visibleCount, setVisibleCount] = useState(2);
+  // 1 while prerendering and during hydration, 3 once the carousel is live.
+  const [copies, setCopies] = useState(1);
   const [hasFocus, setHasFocus] = useState(false);
+  // Autoplay pauses while the pointer is over the carousel, so the cards (and
+  // the case-study buttons on them) are never a moving target.
+  const [isHovered, setIsHovered] = useState(false);
   const [isInView, setIsInView] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  // Slug of the open case study, or null. The carousel stops scrolling while a
+  // case study is open so the page behind the dialog stays still.
+  const [openCaseStudy, setOpenCaseStudy] = useState(null);
+  const caseStudyRefs = useRef(new Map());
+  const openSlugRef = useRef(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const updateActiveSlides = useCallback((offset) => {
     const step = slideStepRef.current;
@@ -99,20 +112,19 @@ function Portfolio() {
     [updateActiveSlides],
   );
 
+  // Deliberate: the clones must appear only after hydration has matched the
+  // single-copy markup that was prerendered.
+  // oxlint-disable-next-line react/set-state-in-effect
+  useEffect(() => setCopies(3), []);
+
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotionPreference = (event) =>
-      setPrefersReducedMotion(event.matches);
     const mobileQuery = window.matchMedia("(max-width: 600px)");
     const updateVisibleCount = (event) =>
       setVisibleCount(event.matches ? 1 : 2);
 
-    motionQuery.addEventListener("change", updateMotionPreference);
+    updateVisibleCount(mobileQuery);
     mobileQuery.addEventListener("change", updateVisibleCount);
-    return () => {
-      motionQuery.removeEventListener("change", updateMotionPreference);
-      mobileQuery.removeEventListener("change", updateVisibleCount);
-    };
+    return () => mobileQuery.removeEventListener("change", updateVisibleCount);
   }, []);
 
   useEffect(() => {
@@ -127,7 +139,7 @@ function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
@@ -157,10 +169,17 @@ function Portfolio() {
     observer.observe(viewportRef.current);
     observer.observe(track.children[0]);
     return () => observer.disconnect();
-  }, [updateActiveSlides]);
+  }, [copies, updateActiveSlides]);
 
   useEffect(() => {
-    if (hasFocus || !isInView || prefersReducedMotion) return;
+    if (
+      hasFocus ||
+      isHovered ||
+      !isInView ||
+      prefersReducedMotion ||
+      openCaseStudy
+    )
+      return;
 
     let frameId;
     const animate = (timestamp) => {
@@ -193,26 +212,91 @@ function Portfolio() {
       cancelAnimationFrame(frameId);
       lastFrameRef.current = null;
     };
-  }, [hasFocus, isInView, prefersReducedMotion, updateActiveSlides]);
+  }, [
+    hasFocus,
+    isHovered,
+    isInView,
+    prefersReducedMotion,
+    openCaseStudy,
+    updateActiveSlides,
+  ]);
 
   useEffect(
     () => () => window.clearTimeout(manualTransitionRef.current),
     [],
   );
 
-  const activeSlideCount =
-    visibleCount + (hasPartialSlide ? 1 : 0);
+  const activeSlideCount = visibleCount + (hasPartialSlide ? 1 : 0);
+  // Before the clones exist there is nothing to scroll, so every card stays
+  // reachable — the static HTML exposes all six projects.
+  const isLooping = copies > 1;
+  const slides = buildSlides(copies);
+
+  const showCaseStudy = useCallback((slug, { updateHash = true } = {}) => {
+    const dialog = caseStudyRefs.current.get(slug);
+    if (!dialog || dialog.open) return;
+
+    dialog.showModal();
+    setOpenCaseStudy(slug);
+    openSlugRef.current = slug;
+    track(events.caseStudy, {
+      project: projects.find((item) => item.slug === slug)?.name ?? slug,
+    });
+    // Deep link (spec item 12): opening pushes #case-<slug>, so the URL can be
+    // shared and the browser's back button closes the dialog.
+    if (updateHash && window.location.hash !== `#${caseHash(slug)}`) {
+      window.history.pushState(null, "", `#${caseHash(slug)}`);
+    }
+  }, []);
+
+  const handleCaseStudyClose = useCallback((slug) => {
+    if (openSlugRef.current === slug) openSlugRef.current = null;
+    setOpenCaseStudy(null);
+    if (window.location.hash === `#${caseHash(slug)}`) window.history.back();
+
+    // Closing a dialog restores focus to the card button that opened it, which
+    // would keep the carousel paused. Keep that pause for keyboard users (the
+    // restored focus is :focus-visible) and release it for pointer users.
+    const active = document.activeElement;
+    if (active && active !== document.body && !active.matches(":focus-visible")) {
+      active.blur();
+      setHasFocus(false);
+    }
+  }, []);
+
+  // Open on load from a deep link, and keep the dialog in step with history.
+  useEffect(() => {
+    const syncWithHash = () => {
+      const slug = window.location.hash.startsWith("#case-")
+        ? window.location.hash.slice("#case-".length)
+        : null;
+      const current = openSlugRef.current;
+      if (slug === current) return;
+      if (current) caseStudyRefs.current.get(current)?.close();
+      if (slug && caseStudyRefs.current.has(slug)) {
+        showCaseStudy(slug, { updateHash: false });
+      }
+    };
+
+    syncWithHash();
+    window.addEventListener("popstate", syncWithHash);
+    return () => window.removeEventListener("popstate", syncWithHash);
+  }, [showCaseStudy]);
 
   return (
     <section className="section portfolio-section" id="portfolio">
       <div className="container">
         <SectionHeader
-          kicker="SELECTED WORK"
-          title="Featured Projects"
-          intro="Software platforms and development work across SaaS, productivity software, financial technology, automotive technology, and education."
+          kicker={portfolio.eyebrow}
+          title={portfolio.title}
+          intro={portfolio.intro}
         />
         <div
           className="projects-carousel"
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "touch") setIsHovered(true);
+          }}
+          onPointerLeave={() => setIsHovered(false)}
           onPointerDownCapture={() => {
             isPointerInteractionRef.current = true;
           }}
@@ -241,10 +325,11 @@ function Portfolio() {
             ref={viewportRef}
           >
             <div className="projects-track" ref={trackRef}>
-              {carouselProjects.map(({ key, project, projectIndex }, index) => {
+              {slides.map(({ key, project, projectIndex }, index) => {
                 const isActive =
-                  index >= activeStart &&
-                  index < activeStart + activeSlideCount;
+                  !isLooping ||
+                  (index >= activeStart &&
+                    index < activeStart + activeSlideCount);
                 return (
                   <div
                     className="project-slide"
@@ -259,6 +344,7 @@ function Portfolio() {
                       project={project}
                       index={projectIndex}
                       total={projects.length}
+                      onOpenCaseStudy={showCaseStudy}
                     />
                   </div>
                 );
@@ -290,6 +376,17 @@ function Portfolio() {
             </button>
           </div>
         </div>
+        {/* Only approved case studies are published (spec item 12). */}
+        {projects
+          .filter((project) => project.approved)
+          .map((project) => (
+            <CaseStudyModal
+              key={project.slug}
+              project={project}
+              registerRef={caseStudyRefs}
+              onClose={() => handleCaseStudyClose(project.slug)}
+            />
+          ))}
       </div>
     </section>
   );

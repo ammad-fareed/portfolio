@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Layers3 } from "lucide-react";
+import { about } from "../data/copy";
 
 const skillGroups = [
   ["Backend", "Ruby on Rails", "Node.js", "Python", "FastAPI", "REST APIs"],
@@ -19,6 +20,7 @@ const skillGroups = [
   ],
   ["AI", "AI/LLM integrations"],
 ];
+
 function About() {
   const skillsPanelRef = useRef(null);
   const [skillsVisible, setSkillsVisible] = useState(false);
@@ -27,10 +29,12 @@ function About() {
     const panel = skillsPanelRef.current;
     if (!panel) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setSkillsVisible(entry.isIntersecting),
-      { threshold: 0.2 },
-    );
+    // Reveal once; no repeat animation on every scroll past.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setSkillsVisible(true);
+      observer.disconnect();
+    }, { threshold: 0.2 });
     observer.observe(panel);
     return () => observer.disconnect();
   }, []);
@@ -40,37 +44,29 @@ function About() {
       <div className="container about-grid">
         <div className="about-copy">
           <p className="eyebrow">
-            <span className="eyebrow-line" /> THE PERSON BEHIND THE WORK
+            <span className="eyebrow-line" /> {about.eyebrow}
           </p>
-          <h2>About Me</h2>
+          <h2>{about.title}</h2>
           <div className="about-biography">
-            <p>
-              I'm Ammad Fareed, a software developer with 8+ years of experience
-              building web applications, mobile products, SaaS platforms, and
-              AI-powered solutions. I work across the full development
-              lifecycle, from architecture and MVP development to third-party
-              integrations, production deployments, and ongoing improvements.
-            </p>
-            <p>
-              My focus is on building reliable, maintainable software that
-              solves real business problems. I work with technologies including
-              Ruby on Rails, React, Next.js, TypeScript, React Native, Node.js,
-              Python, FastAPI, PostgreSQL, Redis, Docker, AWS, and modern AI/LLM
-              tools.
-            </p>
-            <p>
-              I value clear communication, practical engineering decisions,
-              dependable delivery, and keeping clients informed throughout the
-              project.
-            </p>
+            {about.biography.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
           </div>
+          <ul className="about-chips">
+            {about.chips.map((chip) => (
+              <li key={chip}>{chip}</li>
+            ))}
+          </ul>
         </div>
         <div
           className={`skills-panel${skillsVisible ? " is-visible" : ""}`}
           ref={skillsPanelRef}
         >
           <div className="skills-panel-head">
-            <span>TECHNICAL TOOLKIT</span>
+            <div>
+              <h2>{about.toolkitTitle}</h2>
+              <p>{about.toolkitIntro}</p>
+            </div>
             <Layers3 size={20} aria-hidden="true" />
           </div>
           {skillGroups.map(([group, ...skills], groupIndex) => (
