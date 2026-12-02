@@ -51,11 +51,13 @@ function Services() {
               <h3>{title}</h3>
               <p className="service-hook">{hook}</p>
               <p>{description}</p>
-              <ArrowUpRight
+              <a
                 className="service-arrow"
-                size={21}
-                aria-hidden="true"
-              />
+                href="#contact"
+                aria-label={`Discuss ${title}`}
+              >
+                <ArrowUpRight size={21} aria-hidden="true" />
+              </a>
             </article>
           ))}
         </div>

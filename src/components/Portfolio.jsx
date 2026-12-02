@@ -139,6 +139,53 @@ function Portfolio() {
     return () => observer.disconnect();
   }, []);
 
+  // Touch swipe: let mobile users drag left/right to change slides.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+
+    const onTouchStart = (event) => {
+      const touch = event.touches[0];
+      startX = touch.clientX;
+      startY = touch.clientY;
+      tracking = true;
+    };
+
+    const onTouchMove = (event) => {
+      if (!tracking) return;
+      const dx = event.touches[0].clientX - startX;
+      const dy = event.touches[0].clientY - startY;
+      // If the gesture is more horizontal than vertical, prevent page scroll.
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+        event.preventDefault();
+      }
+    };
+
+    const onTouchEnd = (event) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      // Require a 40px horizontal swipe that's more horizontal than vertical.
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        moveBy(dx < 0 ? 1 : -1);
+      }
+    };
+
+    viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+    viewport.addEventListener("touchmove", onTouchMove, { passive: false });
+    viewport.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      viewport.removeEventListener("touchstart", onTouchStart);
+      viewport.removeEventListener("touchmove", onTouchMove);
+      viewport.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [moveBy]);
+
   useIsomorphicLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;

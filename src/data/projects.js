@@ -105,7 +105,7 @@ export const projects = [
     imageAlt:
       "TrueClaim.ai collision estimating homepage, a project by Ammad Fareed",
     imageWidth: 1440,
-    imageHeight: 638,
+    imageHeight: 667,
   },
   {
     // Copy drafted from existing site content; pending Ammad's wording review.
@@ -135,31 +135,36 @@ export const projects = [
     imageHeight: 638,
   },
   {
-    // Copy drafted from existing site content; pending Ammad's wording review.
-    slug: "jk-financial",
-    name: "JK Financial",
-    category: "FINANCIAL TECHNOLOGY",
+    slug: "mercidocteur",
+    name: "MerciDocteur",
+    category: "HEALTHCARE / SAAS",
     color: "green",
-    ctaLink: "https://app.jk.financial/",
+    ctaLink: "https://www.mercidocteur.co/en",
     approved: true,
     summary:
-      "A workspace that keeps every commercial solar deal, document, and number in one place.",
+      "A patient-experience platform that helps healthcare facilities collect feedback and boost their online reputation.",
     description:
-      "A workspace that keeps every commercial solar deal, document, and number in one place. Cash-flow analysis, project tracking, and digital signatures.",
+      "A patient-experience platform that helps healthcare facilities collect feedback and boost their online reputation. Automated satisfaction surveys, Google review management, and quality-improvement dashboards.",
     problem:
-      "Commercial solar deals carry long document trails and cash-flow models rebuilt in a spreadsheet every time. Nobody on the team could say where a deal stood without asking someone.",
+      "Hospitals and clinics had no structured way to hear from patients after a visit. Feedback lived in scattered paper forms, online reviews went unmanaged, and quality teams lacked the data to act.",
     built: [
-      "A deal workspace on Ruby on Rails and PostgreSQL, so projects, stages, owners, and documents sit on one record.",
-      "Cash-flow and savings analysis inside the app, so proposal numbers come from the system instead of a copied spreadsheet.",
-      "A SignNow integration, so agreements are sent, signed, and filed against the project without leaving it.",
-      "Status tracking and team workflows, so handovers between sales, finance, and delivery are visible.",
+      "An automated survey engine that sends satisfaction questionnaires after each visit, so feedback arrives while the experience is still fresh.",
+      "A Google review integration that routes happy patients toward public reviews and flags negative ones for internal follow-up.",
+      "Quality dashboards with real-time NPS and satisfaction scores, so management spots trends without waiting for quarterly reports.",
+      "A multi-facility admin panel, so hospital groups track and compare patient experience across every location from one place.",
     ],
-    technologies: ["Ruby on Rails", "PostgreSQL", "SignNow API"],
-    image: "/images/projects/jk-financial/jk1.webp",
+    technologies: [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Google APIs",
+      "AWS",
+    ],
+    image: "/images/projects/mercidocteur/mercidocteur.webp",
     imageAlt:
-      "JK Financial solar finance dashboard, a project by Ammad Fareed",
+      "MerciDocteur patient experience platform homepage, a project by Ammad Fareed",
     imageWidth: 1440,
-    imageHeight: 679,
+    imageHeight: 672,
   },
   {
     // Copy drafted from existing site content; pending Ammad's wording review.

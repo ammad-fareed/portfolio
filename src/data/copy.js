@@ -88,7 +88,7 @@ export const portfolio = {
   eyebrow: "SELECTED WORK",
   title: "Selected Projects: Shipped, Live, Used by Real People",
   intro:
-    "Real products I've built, from marketplaces to education platforms.",
+    "Real products I've built, from marketplaces and AI tools to mobile apps and fintech.",
 };
 
 export const about = {

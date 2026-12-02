@@ -6,10 +6,6 @@ export const navigation = [
   ["Contact", "contact"],
 ];
 
-/**
- * NOTE: the résumé PDF has not been supplied yet. Drop the file in
- * `public/` under this exact name and the nav link starts working; until then
- * the link is hidden by the `resumeAvailable` flag so visitors never hit a 404.
- */
+/** Resume PDF path and visibility flag. */
 export const resumeUrl = "/ammad-fareed-resume.pdf";
-export const resumeAvailable = false;
+export const resumeAvailable = true;

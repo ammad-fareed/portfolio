@@ -325,6 +325,8 @@ svg {
 }
 .desktop-nav a:not(.button) {
   position: relative;
+  display: inline-flex;
+  align-items: center;
   min-height: var(--header-height);
   color: var(--secondary);
   font-size: 12px;
@@ -925,6 +927,12 @@ svg {
   right: 25px;
   bottom: 26px;
   color: var(--cyan);
+  display: inline-flex;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.service-arrow:hover {
+  transform: translate(2px, -2px);
 }
 @keyframes service-card-dangle {
   0% {
@@ -976,6 +984,7 @@ svg {
   position: relative;
   width: 100%;
   overflow: hidden;
+  touch-action: pan-y pinch-zoom;
 }
 .projects-track {
   display: flex;

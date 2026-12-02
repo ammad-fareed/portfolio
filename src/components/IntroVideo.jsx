@@ -4,7 +4,7 @@ import { introVideo, cta } from "../data/copy";
 import { site } from "../config/site";
 import { track, events } from "../lib/analytics";
 
-const videoSource = "/videos/Ammad_s_intro(720p).mp4";
+const videoSource = "/videos/ammad-fareed-intro-720p.mp4";
 const posterSource = "/images/hero-poster.webp";
 
 /**
