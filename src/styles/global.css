@@ -2215,6 +2215,7 @@ svg {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+    flex: 0 0 auto;
     min-height: auto;
   }
   .hero-content {
@@ -2225,8 +2226,9 @@ svg {
   }
   
   .hero-video-toggle {
-    right: 16px;
-    bottom: 16px;
+    position: static;
+    align-self: center;
+    margin: 16px 0 24px;
   }
   /*
    * Portrait viewports crop the 16:9 footage hard from the sides, so the
@@ -2314,9 +2316,11 @@ svg {
   .contact-copy {
     text-align: center;
   }
+  .footer-top > div:first-child {
+    text-align: center;
+  }
   .footer-top > div:first-child > p {
     margin-inline: auto;
-    text-align: center;
   }
   .footer-bottom > span {
     flex: 1 1 100%;
