@@ -637,7 +637,11 @@ svg {
   display: block;
   width: 100%;
   max-height: calc(100svh - 120px);
-  aspect-ratio: 16 / 9;
+  /* Slightly taller than the 16:9 source so `cover` trims a little off the
+     sides, giving object-position the headroom to pan the subject left — the
+     same centred look as the hero, but without transforming the element (which
+     would clip the native controls). */
+  aspect-ratio: 16 / 10;
   background: #02040a;
   object-fit: cover;
   object-position: var(--vid-pos-x) center;
