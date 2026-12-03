@@ -2292,6 +2292,43 @@ svg {
   .container {
     width: min(var(--container), calc(100% - 32px));
   }
+  main :is(h1, h2, h3, p) {
+    text-align: center;
+  }
+  .hero-tagline,
+  .service-card p {
+    margin-inline: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .project-head > div,
+  .intro-video-heading,
+  .case-study-header > div {
+    flex: 1;
+    text-align: center;
+  }
+  .stats-icon {
+    margin-inline: auto;
+  }
+  .contact-copy {
+    text-align: center;
+  }
+  .footer-top > div:first-child > p {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .footer-bottom > span {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  .footer-bottom > a {
+    margin-left: auto;
+  }
+  .footer-cta {
+    justify-content: center;
+    text-align: center;
+  }
   .section-heading {
     margin-bottom: 29px;
   }
