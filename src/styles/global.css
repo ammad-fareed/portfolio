@@ -2336,6 +2336,10 @@ svg {
   .stats-icon {
     margin-inline: auto;
   }
+  .stats-badge-link {
+    display: flex;
+    justify-content: center;
+  }
   .contact-copy {
     text-align: center;
   }
@@ -2408,6 +2412,15 @@ svg {
   }
   .services-grid {
     grid-template-columns: 1fr;
+  }
+  .service-card-top {
+    position: relative;
+    justify-content: center;
+  }
+  .service-card-top .card-index {
+    position: absolute;
+    top: 0;
+    right: 0;
   }
   .projects-carousel {
     margin-inline: -8px;
