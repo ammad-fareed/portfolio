@@ -579,7 +579,25 @@ svg {
   color: var(--cyan);
 }
 .intro-video-dialog {
-  width: min(900px, calc(100% - 32px));
+  /*
+   * Chrome stacked above and below the clip: header + footer + borders
+   * measure 183.5px, plus the 32px the dialog keeps clear of the viewport
+   * edges. Under-budget this and the footer gets cut off by `overflow:
+   * hidden` on a short viewport.
+   */
+  --modal-chrome: 216px;
+  /*
+   * The third term is what keeps the clip flush to the dialog's edges. The
+   * player is a fixed 1180/720 box, so on a short viewport its height is
+   * capped — and if the dialog stayed 900px wide the clip would shrink inside
+   * it and leave dead gutters either side. Sizing the DIALOG to the widest
+   * clip that fits the height budget means the video always fills it exactly.
+   */
+  width: min(
+    900px,
+    calc(100% - 32px),
+    calc((100svh - var(--modal-chrome)) * 1180 / 720)
+  );
   max-width: none;
   max-height: calc(100svh - 32px);
   padding: 0;
@@ -635,16 +653,30 @@ svg {
 }
 .intro-video-player {
   display: block;
+  /*
+   * Framing, measured off the source rather than guessed. In the 1280x720
+   * frame the subject's head spans x=509..871, so his centre is x=690 — 50px
+   * right of the frame's own centre, which is why he reads as off to the
+   * right when the clip is shown whole.
+   *
+   * The window below is 1180x720: 100px comes off the LEFT edge and nothing
+   * off the right, top or bottom (object-position 100% pins the window to the
+   * source's right edge). That puts the window's centre at 100 + 590 = 690 —
+   * exactly on him — and leaves 409px of wall on each side. Same mechanism as
+   * the hero, object-fit cover + object-position, with no transform, so the
+   * native controls are never clipped.
+   *
+   * The box must keep this exact ratio for the crop above to hold. A bare
+   * `max-height` used to let a short viewport squash it WIDER than the 16:9
+   * source, leaving no horizontal overflow at all — and with nothing to crop,
+   * object-position silently did nothing. The height budget now lives on the
+   * dialog's width instead, so `aspect-ratio` here always wins.
+   */
+  aspect-ratio: 1180 / 720;
   width: 100%;
-  max-height: calc(100svh - 120px);
-  /* Slightly taller than the 16:9 source so `cover` trims a little off the
-     sides, giving object-position the headroom to pan the subject left — the
-     same centred look as the hero, but without transforming the element (which
-     would clip the native controls). */
-  aspect-ratio: 16 / 10;
   background: #02040a;
   object-fit: cover;
-  object-position: var(--vid-pos-x) center;
+  object-position: 100% center;
 }
 .intro-video-message {
   margin: 0;
@@ -2332,6 +2364,23 @@ svg {
   .case-study-header > div {
     flex: 1;
     text-align: center;
+  }
+  /* Centre the intro modal title on phones: lift the close button out of flow
+     so the heading can span the full width, and centre the eyebrow row (a flex
+     container that text-align alone cannot centre). */
+  .intro-video-header {
+    position: relative;
+  }
+  .intro-video-header .intro-video-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .intro-video-heading .eyebrow {
+    justify-content: center;
   }
   .stats-icon {
     margin-inline: auto;
