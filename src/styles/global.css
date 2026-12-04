@@ -2440,6 +2440,35 @@ svg {
   .case-study-dialog {
     width: calc(100% - 20px);
     max-height: calc(100svh - 24px);
+    text-align: center;
+  }
+  .case-study-header {
+    position: relative;
+  }
+  .case-study-header .intro-video-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .case-study-header .intro-video-close svg {
+    width: 16px;
+    height: 16px;
+  }
+  .case-study-block li {
+    padding-left: 0;
+    text-align: center;
+  }
+  .case-study-block li::before {
+    position: static;
+    display: inline-block;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  .case-study-block .project-tags {
+    justify-content: center;
   }
   .case-study-footer .button {
     flex: 1;
@@ -2455,8 +2484,15 @@ svg {
     font-size: clamp(34px, 10vw, 54px);
   }
   .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 24px;
+  }
+  .footer-contact a[href^="mailto:"] {
+    font-size: clamp(9px, 2.8vw, 11px);
+  }
+  .footer-contact a[href^="mailto:"] span {
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
   .footer-top > div:first-child {
     grid-column: 1/-1;
