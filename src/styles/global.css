@@ -2459,7 +2459,7 @@ svg {
   }
   .case-study-block li {
     padding-left: 0;
-    text-align: center;
+    text-align: left;
   }
   .case-study-block li::before {
     position: static;
@@ -2471,8 +2471,24 @@ svg {
     justify-content: center;
   }
   .case-study-footer .button {
-    flex: 1;
+    flex: 1 1 140px;
     min-width: 140px;
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: clamp(9px, 3vw, 12px);
+    white-space: nowrap;
+  }
+  .case-study-footer a.button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .case-study-footer .button-ghost {
+    flex-basis: 100%;
+  }
+  .case-study-footer .button svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
   }
   .service-card {
     min-height: 225px;
