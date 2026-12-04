@@ -40,6 +40,7 @@ function Portfolio() {
   const manualTransitionRef = useRef(null);
   const pendingWrapRef = useRef(0);
   const isPointerInteractionRef = useRef(false);
+  const isTouchingRef = useRef(false);
   const [activeStart, setActiveStart] = useState(0);
   const [hasPartialSlide, setHasPartialSlide] = useState(false);
   const [isManualMoving, setIsManualMoving] = useState(false);
@@ -149,18 +150,30 @@ function Portfolio() {
     let tracking = false;
 
     const onTouchStart = (event) => {
+      if (event.touches.length !== 1) {
+        tracking = false;
+        isTouchingRef.current = false;
+        return;
+      }
       const touch = event.touches[0];
+      if (!touch) return;
       startX = touch.clientX;
       startY = touch.clientY;
       tracking = true;
+      isTouchingRef.current = true;
     };
 
     const onTouchMove = (event) => {
       if (!tracking) return;
+      if (event.touches.length !== 1) {
+        tracking = false;
+        isTouchingRef.current = false;
+        return;
+      }
       const dx = event.touches[0].clientX - startX;
       const dy = event.touches[0].clientY - startY;
       // If the gesture is more horizontal than vertical, prevent page scroll.
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
         event.preventDefault();
       }
     };
@@ -168,21 +181,32 @@ function Portfolio() {
     const onTouchEnd = (event) => {
       if (!tracking) return;
       tracking = false;
+      isTouchingRef.current = false;
       const dx = event.changedTouches[0].clientX - startX;
       const dy = event.changedTouches[0].clientY - startY;
-      // Require a 40px horizontal swipe that's more horizontal than vertical.
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      const swipeThreshold = Math.min(
+        36,
+        Math.max(20, viewport.clientWidth * 0.06),
+      );
+      if (Math.abs(dx) >= swipeThreshold && Math.abs(dx) > Math.abs(dy)) {
         moveBy(dx < 0 ? 1 : -1);
       }
+    };
+
+    const onTouchCancel = () => {
+      tracking = false;
+      isTouchingRef.current = false;
     };
 
     viewport.addEventListener("touchstart", onTouchStart, { passive: true });
     viewport.addEventListener("touchmove", onTouchMove, { passive: false });
     viewport.addEventListener("touchend", onTouchEnd, { passive: true });
+    viewport.addEventListener("touchcancel", onTouchCancel, { passive: true });
     return () => {
       viewport.removeEventListener("touchstart", onTouchStart);
       viewport.removeEventListener("touchmove", onTouchMove);
       viewport.removeEventListener("touchend", onTouchEnd);
+      viewport.removeEventListener("touchcancel", onTouchCancel);
     };
   }, [moveBy]);
 
@@ -236,6 +260,7 @@ function Portfolio() {
 
       if (
         previousFrame !== null &&
+        !isTouchingRef.current &&
         timestamp >= manualUntilRef.current &&
         cycleWidth &&
         track

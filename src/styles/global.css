@@ -2214,7 +2214,7 @@ svg {
     font-weight: 700;
   }
   .hero {
-    padding-top: 62px;
+    padding-top: calc(var(--header-height) + 16px);
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -2224,9 +2224,28 @@ svg {
   }
   .hero-content {
     padding-bottom: 0;
+    text-align: center;
   }
   .hero-tagline {
     max-width: 16ch;
+    margin-inline: auto;
+  }
+  .hero-subhead {
+    margin-inline: auto;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .button {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero-trust {
+    justify-content: center;
   }
   
   .hero-video-toggle {
@@ -2244,10 +2263,10 @@ svg {
   .hero--poster::after {
     background: linear-gradient(
       180deg,
-      rgba(8, 11, 20, 0.54) 0%,
-      rgba(8, 11, 20, 0.44) 26%,
-      rgba(8, 11, 20, 0.66) 62%,
-      rgba(8, 11, 20, 0.84) 100%
+      rgba(8, 11, 20, 0.76) 0%,
+      rgba(8, 11, 20, 0.72) 26%,
+      rgba(8, 11, 20, 0.8) 62%,
+      rgba(8, 11, 20, 0.9) 100%
     );
   }
   .case-study-header,
@@ -2354,9 +2373,6 @@ svg {
   .portfolio-section {
     padding-top: 30px;
   }
-  .hero {
-    padding-top: 43px;
-  }
   .hero-h1 {
     font-size: 15px;
     line-height: 1.5;
@@ -2380,9 +2396,7 @@ svg {
     gap: 9px;
   }
   .hero-actions .button {
-    flex: 1;
     gap: 8px;
-    min-width: 145px;
     padding-inline: 12px;
     font-size: 12px;
   }
@@ -2450,10 +2464,6 @@ svg {
   }
   .hero-tagline {
     font-size: 34px;
-  }
-  .hero-actions .button {
-    width: 100%;
-    flex: auto;
   }
   .visual-top,
   .visual-bottom {
